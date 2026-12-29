@@ -77,7 +77,9 @@ class DataBreachService(DSFindService):
         view = {
             "filter": {
                 "published": published,
-                "domainNamesOnRecords": [] if domain_names_on_records is None else domain_names_on_records,
+                "domainNamesOnRecords": []
+                if domain_names_on_records is None
+                else domain_names_on_records,
                 "repostedCredentials": [] if reposted_credentials is None else reposted_credentials,
                 "severities": [] if severities is None else severities,
                 "statuses": [] if statuses is None else statuses,
@@ -91,6 +93,9 @@ class DataBreachService(DSFindService):
             view["filter"]["minimumTotalRecords"] = minimum_total_records
 
         if reverse is not None:
-            view["sort"] = {"direction": "ASCENDING" if reverse else "DESCENDING", "property": "published"}
+            view["sort"] = {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": "published",
+            }
 
         return view

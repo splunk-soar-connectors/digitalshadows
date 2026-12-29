@@ -47,12 +47,20 @@ class DSTestConnectivityConnector:
             ds_service = DSBaseService(self._ds_api_key, self._ds_api_secret_key)
         except Exception as e:
             error_message = self._handle_exception_object.get_error_message_from_exception(e)
-            return self._connector.set_status(phantom.APP_ERROR, f"{DS_TEST_CONNECTIVITY_MESSAGE_FAIL} {error_message}")
+            return self._connector.set_status(
+                phantom.APP_ERROR, f"{DS_TEST_CONNECTIVITY_MESSAGE_FAIL} {error_message}"
+            )
         try:
             if ds_service.valid_credentials():
-                return self._connector.set_status(phantom.APP_SUCCESS, DS_TEST_CONNECTIVITY_MESSAGE_PASS)
+                return self._connector.set_status(
+                    phantom.APP_SUCCESS, DS_TEST_CONNECTIVITY_MESSAGE_PASS
+                )
             else:
-                return self._connector.set_status(phantom.APP_ERROR, DS_TEST_CONNECTIVITY_MESSAGE_FAIL)
+                return self._connector.set_status(
+                    phantom.APP_ERROR, DS_TEST_CONNECTIVITY_MESSAGE_FAIL
+                )
         except Exception as e:
             error_message = self._handle_exception_object.get_error_message_from_exception(e)
-            return self._connector.set_status(phantom.APP_ERROR, f"{DS_TEST_CONNECTIVITY_MESSAGE_FAIL}. {error_message}")
+            return self._connector.set_status(
+                phantom.APP_ERROR, f"{DS_TEST_CONNECTIVITY_MESSAGE_FAIL}. {error_message}"
+            )

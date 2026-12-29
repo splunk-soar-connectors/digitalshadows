@@ -72,7 +72,9 @@ class DSOnPollConnector:
 
         start_time, end_time = self._phantom_daterange(param)
         if start_time is None or end_time is None:
-            action_result.set_status(phantom.APP_ERROR, status_message="start time or end time not specified")
+            action_result.set_status(
+                phantom.APP_ERROR, status_message="start time or end time not specified"
+            )
         else:
             self._connector.save_progress("Start creating incident")
             # Validate 'history_days_interval' configuration parameter
@@ -93,7 +95,9 @@ class DSOnPollConnector:
             if self._inc_typ_physical_security:
                 incident_types.append({"type": "PHYSICAL_SECURITY", "subTypes": DS_PS_SUBTYPE})
             if self._inc_typ_social_media_compliance:
-                incident_types.append({"type": "SOCIAL_MEDIA_COMPLIANCE", "subTypes": DS_SMC_SUBTYPE})
+                incident_types.append(
+                    {"type": "SOCIAL_MEDIA_COMPLIANCE", "subTypes": DS_SMC_SUBTYPE}
+                )
             if self._inc_typ_cyber_threat:
                 incident_types.append({"type": "CYBER_THREAT"})
 
@@ -102,29 +106,48 @@ class DSOnPollConnector:
                     incident_service = IncidentService(self._ds_api_key, self._ds_api_secret_key)
 
                     incident_view = IncidentService.incidents_view(
-                        date_range=date_range, date_range_field="published", statuses=["READ", "UNREAD"], types=incident_types
+                        date_range=date_range,
+                        date_range_field="published",
+                        statuses=["READ", "UNREAD"],
+                        types=incident_types,
                     )
-                    self._connector.save_progress(f"incident req view: {json.dumps(incident_view, ensure_ascii=False)}")
+                    self._connector.save_progress(
+                        f"incident req view: {json.dumps(incident_view, ensure_ascii=False)}"
+                    )
                 except Exception as e:
-                    error_message = self._handle_exception_object.get_error_message_from_exception(e)
-                    return action_result.set_status(phantom.APP_ERROR, f"{SERVICE_ERROR_MESSAGE} {error_message}")
+                    error_message = self._handle_exception_object.get_error_message_from_exception(
+                        e
+                    )
+                    return action_result.set_status(
+                        phantom.APP_ERROR, f"{SERVICE_ERROR_MESSAGE} {error_message}"
+                    )
 
                 try:
                     incident_pages = incident_service.find_all_pages(view=incident_view)
                     j = 0
                     incident_total = len(incident_pages)
                 except StopIteration:
-                    error_message = "No Incident objects retrieved from the Digital Shadows API in page groups"
-                    return action_result.set_status(phantom.APP_ERROR, f"Error Details: {error_message}")
+                    error_message = (
+                        "No Incident objects retrieved from the Digital Shadows API in page groups"
+                    )
+                    return action_result.set_status(
+                        phantom.APP_ERROR, f"Error Details: {error_message}"
+                    )
                 except Exception as e:
-                    error_message = self._handle_exception_object.get_error_message_from_exception(e)
-                    return action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {error_message}")
+                    error_message = self._handle_exception_object.get_error_message_from_exception(
+                        e
+                    )
+                    return action_result.set_status(
+                        phantom.APP_ERROR, f"Error Connecting to server. {error_message}"
+                    )
                 for incident_page in incident_pages:
                     for incident in incident_page:
                         status, message = self._save_incident(incident)
                         if status == phantom.APP_SUCCESS:
                             j += 1
-                            self._connector.save_progress(DS_POLL_INCIDENT_COMPLETE.format(incident.id, j, incident_total))
+                            self._connector.save_progress(
+                                DS_POLL_INCIDENT_COMPLETE.format(incident.id, j, incident_total)
+                            )
                         else:
                             self._connector.error_print(f"Did not ingest incident {incident.id}")
                             action_result.set_status(phantom.APP_ERROR, message)
@@ -133,31 +156,54 @@ class DSOnPollConnector:
                 self._connector.save_progress("Ingesting DS Incidents Completed.")
 
                 if j != incident_total:
-                    action_result.set_status(phantom.APP_ERROR, status_message="Did not receive all the incident from Digital Shadows")
+                    action_result.set_status(
+                        phantom.APP_ERROR,
+                        status_message="Did not receive all the incident from Digital Shadows",
+                    )
                 else:
                     action_result.set_status(phantom.APP_SUCCESS)
 
             if self._global_incident:
                 try:
-                    intelligence_incident_service = IntelligenceIncidentService(self._ds_api_key, self._ds_api_secret_key)
-                    intelligence_incident_view = IntelligenceIncidentService.intelligence_incidents_view(
-                        date_range=date_range, date_range_field="published", types=incident_types
+                    intelligence_incident_service = IntelligenceIncidentService(
+                        self._ds_api_key, self._ds_api_secret_key
                     )
-                    self._connector.save_progress(f"intelligence_incident_view: {json.dumps(intelligence_incident_view, ensure_ascii=False)}")
+                    intelligence_incident_view = (
+                        IntelligenceIncidentService.intelligence_incidents_view(
+                            date_range=date_range,
+                            date_range_field="published",
+                            types=incident_types,
+                        )
+                    )
+                    self._connector.save_progress(
+                        f"intelligence_incident_view: {json.dumps(intelligence_incident_view, ensure_ascii=False)}"
+                    )
                 except Exception as e:
-                    error_message = self._handle_exception_object.get_error_message_from_exception(e)
-                    return action_result.set_status(phantom.APP_ERROR, f"{SERVICE_ERROR_MESSAGE} {error_message}")
+                    error_message = self._handle_exception_object.get_error_message_from_exception(
+                        e
+                    )
+                    return action_result.set_status(
+                        phantom.APP_ERROR, f"{SERVICE_ERROR_MESSAGE} {error_message}"
+                    )
 
                 try:
-                    intelligence_incident_pages = intelligence_incident_service.find_all_pages(view=intelligence_incident_view)
+                    intelligence_incident_pages = intelligence_incident_service.find_all_pages(
+                        view=intelligence_incident_view
+                    )
                     k = 0
                     intelligence_incident_total = len(intelligence_incident_pages)
                 except StopIteration:
                     error_message = "No IntelligenceIncident objects retrieved from the Digital Shadows API in page groups"
-                    return action_result.set_status(phantom.APP_ERROR, f"Error Details: {error_message}")
+                    return action_result.set_status(
+                        phantom.APP_ERROR, f"Error Details: {error_message}"
+                    )
                 except Exception as e:
-                    error_message = self._handle_exception_object.get_error_message_from_exception(e)
-                    return action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {error_message}")
+                    error_message = self._handle_exception_object.get_error_message_from_exception(
+                        e
+                    )
+                    return action_result.set_status(
+                        phantom.APP_ERROR, f"Error Connecting to server. {error_message}"
+                    )
 
                 for intelligence_incident_page in intelligence_incident_pages:
                     for intelligence_incident in intelligence_incident_page:
@@ -166,17 +212,22 @@ class DSOnPollConnector:
                         if status == phantom.APP_SUCCESS:
                             k += 1
                             self._connector.save_progress(
-                                DS_POLL_INCIDENT_COMPLETE.format(intelligence_incident.id, k, intelligence_incident_total)
+                                DS_POLL_INCIDENT_COMPLETE.format(
+                                    intelligence_incident.id, k, intelligence_incident_total
+                                )
                             )
                         else:
-                            self._connector.error_print(f"Did not ingest intel-incident {intelligence_incident.id}")
+                            self._connector.error_print(
+                                f"Did not ingest intel-incident {intelligence_incident.id}"
+                            )
                             action_result.set_status(phantom.APP_ERROR, message)
                             self._connector.add_action_result(action_result)
                             return action_result.get_status()
 
                 if k != intelligence_incident_total:
                     action_result.set_status(
-                        phantom.APP_ERROR, status_message="Did not receive all the intelligence incident from Digital Shadows"
+                        phantom.APP_ERROR,
+                        status_message="Did not receive all the intelligence incident from Digital Shadows",
                     )
                 else:
                     action_result.set_status(phantom.APP_SUCCESS)
@@ -230,19 +281,25 @@ class DSOnPollConnector:
             self._connector.error_print("start time or end time not specified")
             return None, None
 
-        return datetime.fromtimestamp(start_time_param / 1000.0), datetime.fromtimestamp(end_time_param / 1000.0)
+        return datetime.fromtimestamp(start_time_param / 1000.0), datetime.fromtimestamp(
+            end_time_param / 1000.0
+        )
 
     def _save_data_breach(self, breach):
         container = self._prepare_container(breach)
         status, message, container_id = self._connector.save_container(container)
 
         if status == phantom.APP_SUCCESS:
-            breach_record_service = DataBreachRecordService(self._ds_api_key, self._ds_api_secret_key)
+            breach_record_service = DataBreachRecordService(
+                self._ds_api_key, self._ds_api_secret_key
+            )
 
             for breach_record_page in breach_record_service.find_all_pages(breach.id):
                 artifacts = list(
                     map(
-                        lambda breach_record: self._prepare_artifact(container_id, container["severity"], breach, breach_record),
+                        lambda breach_record: self._prepare_artifact(
+                            container_id, container["severity"], breach, breach_record
+                        ),
                         breach_record_page,
                     )
                 )
@@ -256,7 +313,9 @@ class DSOnPollConnector:
         container = self._prepare_intel_incident_container(intelligence_incident)
         status, message, container_id = self._connector.save_container(container)
         if status == phantom.APP_SUCCESS and message != "Duplicate container found":
-            intel_incident_artifacts = self._prepare_intel_incident_artifact(container_id, container["severity"], intelligence_incident)
+            intel_incident_artifacts = self._prepare_intel_incident_artifact(
+                container_id, container["severity"], intelligence_incident
+            )
             self._connector.save_artifact(intel_incident_artifacts)
             self._connector.save_progress("Created the intelligence incident successfully")
             return status, message
@@ -272,7 +331,8 @@ class DSOnPollConnector:
         # self._connector.save_progress(" print container: " + str(container))
         container["label"] = self._container_label
         container["name"] = "{} - {}".format(
-            intelligence_incident.payload["type"].title().replace("_", " "), anyascii(intelligence_incident.payload["title"])
+            intelligence_incident.payload["type"].title().replace("_", " "),
+            anyascii(intelligence_incident.payload["title"]),
         )
         intel_incident_desc = anyascii(intelligence_incident.payload["title"])
         # intel_incident_desc = intel_incident_desc.replace( u'\u201c', u'"').replace( u'\u201d', u'"')
@@ -280,17 +340,25 @@ class DSOnPollConnector:
         container["custom_fields"] = dict()
         container["custom_fields"]["IncidentType"] = str(intelligence_incident.payload["type"])
         if "subType" in intelligence_incident.payload:
-            container["custom_fields"]["IncidentSubType"] = str(intelligence_incident.payload["subType"])
-        container["custom_fields"]["IncidentURL"] = "https://portal-digitalshadows.com/client/intelligence/incident/{}".format(
-            intelligence_incident.payload["id"]
+            container["custom_fields"]["IncidentSubType"] = str(
+                intelligence_incident.payload["subType"]
+            )
+        container["custom_fields"]["IncidentURL"] = (
+            "https://portal-digitalshadows.com/client/intelligence/incident/{}".format(
+                intelligence_incident.payload["id"]
+            )
         )
-        container["severity"] = self._ds_to_phantom_severity_transform(intelligence_incident.payload["severity"])
+        container["severity"] = self._ds_to_phantom_severity_transform(
+            intelligence_incident.payload["severity"]
+        )
         container["source_data_identifier"] = intelligence_incident.id
         container["start_time"] = intelligence_incident.payload["published"]
         container["ingest_app_id"] = self._connector.get_app_id()
         return container
 
-    def _prepare_intel_incident_artifact(self, container_id, container_severity, intelligence_incident):
+    def _prepare_intel_incident_artifact(
+        self, container_id, container_severity, intelligence_incident
+    ):
         """
         Create an artifact from Digital Shadows Intelligence Incidents.
 
@@ -311,7 +379,9 @@ class DSOnPollConnector:
         artifact["run_automation"] = True
         artifact["cef"] = dict()
         artifact["cef"]["externalId"] = intelligence_incident.id
-        artifact["cef"]["deviceAddress"] = f"https://portal-digitalshadows.com/client/intelligence/incident/{intelligence_incident.id}"
+        artifact["cef"]["deviceAddress"] = (
+            f"https://portal-digitalshadows.com/client/intelligence/incident/{intelligence_incident.id}"
+        )
         artifact["cef"]["   Title"] = intelligence_incident.payload["title"]
         # artifact['cef']['   Type'] = intelligence_incident.payload['type'].title().replace('_', ' ')
         artifact["cef"]["deviceEventCategory"] = intelligence_incident.payload["type"]
@@ -366,7 +436,9 @@ class DSOnPollConnector:
         status, message, container_id = self._connector.save_container(container)
 
         if status == phantom.APP_SUCCESS and message != "Duplicate container found":
-            incident_artifacts = self._prepare_incident_artifact(container_id, container["severity"], incident)
+            incident_artifacts = self._prepare_incident_artifact(
+                container_id, container["severity"], incident
+            )
             self._connector.save_artifact(incident_artifacts)
             self._connector.save_progress("Created the incident successfully")
             return status, message
@@ -380,14 +452,20 @@ class DSOnPollConnector:
         # now = datetime.now()
         container = dict()
         container["label"] = self._container_label
-        container["name"] = "{} - {}".format(incident.payload["type"].title().replace("_", " "), anyascii(incident.payload["title"]))
+        container["name"] = "{} - {}".format(
+            incident.payload["type"].title().replace("_", " "), anyascii(incident.payload["title"])
+        )
         incident_desc = anyascii(incident.payload["title"])
         container["description"] = f"{incident_desc}"
         container["custom_fields"] = dict()
         container["custom_fields"]["IncidentType"] = str(incident.payload["type"])
         if "subType" in incident.payload:
             container["custom_fields"]["IncidentSubType"] = str(incident.payload["subType"])
-        container["custom_fields"]["IncidentURL"] = "https://www.portal-digitalshadows.com/client/incidents/{}".format(incident.payload["id"])
+        container["custom_fields"]["IncidentURL"] = (
+            "https://www.portal-digitalshadows.com/client/incidents/{}".format(
+                incident.payload["id"]
+            )
+        )
         container["severity"] = self._ds_to_phantom_severity_transform(incident.payload["severity"])
         container["source_data_identifier"] = incident.id
         container["start_time"] = incident.payload["published"]
@@ -415,7 +493,11 @@ class DSOnPollConnector:
         artifact["run_automation"] = True
         artifact["cef"] = dict()
         artifact["cef"]["externalId"] = incident.id
-        artifact["cef"]["deviceAddress"] = "https://www.portal-digitalshadows.com/client/incidents/{}".format(incident.payload["id"])
+        artifact["cef"]["deviceAddress"] = (
+            "https://www.portal-digitalshadows.com/client/incidents/{}".format(
+                incident.payload["id"]
+            )
+        )
         artifact["cef"]["   Title"] = incident.payload["title"]
         # artifact['cef']['   Type'] = incident.payload['type'].title().replace('_', ' ')
         artifact["cef"]["deviceEventCategory"] = incident.payload["type"]
@@ -498,7 +580,9 @@ class DSOnPollConnector:
         :param breach_record: DataBreachRecord
         :return: dict
         """
-        source_host_name = urlparse(breach.source_url).hostname if breach.source_url is not None else None
+        source_host_name = (
+            urlparse(breach.source_url).hostname if breach.source_url is not None else None
+        )
         link_to_incident = f"{ds_api_host}/client/incidents/{breach.incident_id}"
 
         artifact = dict()
@@ -530,4 +614,11 @@ class DSOnPollConnector:
         :param severity: DS Severity: VERY_HIGH, HIGH, MEDIUM, LOW, VERY_LOW, NONE
         :return: Phantom Severity: high, medium, low
         """
-        return {"VERY_HIGH": "high", "HIGH": "high", "MEDIUM": "medium", "LOW": "low", "VERY_LOW": "low", "NONE": "low"}.get(severity)
+        return {
+            "VERY_HIGH": "high",
+            "HIGH": "high",
+            "MEDIUM": "medium",
+            "LOW": "low",
+            "VERY_LOW": "low",
+            "NONE": "low",
+        }.get(severity)

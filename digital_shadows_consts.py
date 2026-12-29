@@ -53,20 +53,45 @@ DS_GET_INFRASTRUCTURE_NOT_FOUND = "Infrastructure ip-ports not found in Digital 
 DS_GET_INFRASTRUCTURE_SSL_SUCCESS = "Digital Shadows infrastructure ssl fetched"
 DS_GET_INFRASTRUCTURE_SSL_NOT_FOUND = "Infrastructure ssl not found in Digital Shadows"
 
-DS_GET_INFRASTRUCTURE_VULNERABILITIES_SUCCESS = "Digital Shadows infrastructure Vulnerabilities fetched"
-DS_GET_INFRASTRUCTURE_VULNERABILITIES_NOT_FOUND = "Infrastructure Vulnerabilities not found in Digital Shadows"
+DS_GET_INFRASTRUCTURE_VULNERABILITIES_SUCCESS = (
+    "Digital Shadows infrastructure Vulnerabilities fetched"
+)
+DS_GET_INFRASTRUCTURE_VULNERABILITIES_NOT_FOUND = (
+    "Infrastructure Vulnerabilities not found in Digital Shadows"
+)
 
 # Subtypes
-DS_DL_SUBTYPE = ["CREDENTIAL_COMPROMISE", "CUSTOMER_DETAILS", "INTELLECTUAL_PROPERTY", "INTERNALLY_MARKED_DOCUMENT"]
-DS_DL_SUBTYPE.extend(["LEGACY_MARKED_DOCUMENT", "PROTECTIVELY_MARKED_DOCUMENT", "TECHNICAL_LEAKAGE", "UNMARKED_DOCUMENT"])
-DS_BP_SUBTYPE = ["BRAND_MISUSE", "DEFAMATION", "MOBILE_APPLICATION", "NEGATIVE_PUBLICITY", "PHISHING_ATTEMPT", "SPOOF_PROFILE"]
+DS_DL_SUBTYPE = [
+    "CREDENTIAL_COMPROMISE",
+    "CUSTOMER_DETAILS",
+    "INTELLECTUAL_PROPERTY",
+    "INTERNALLY_MARKED_DOCUMENT",
+]
+DS_DL_SUBTYPE.extend(
+    [
+        "LEGACY_MARKED_DOCUMENT",
+        "PROTECTIVELY_MARKED_DOCUMENT",
+        "TECHNICAL_LEAKAGE",
+        "UNMARKED_DOCUMENT",
+    ]
+)
+DS_BP_SUBTYPE = [
+    "BRAND_MISUSE",
+    "DEFAMATION",
+    "MOBILE_APPLICATION",
+    "NEGATIVE_PUBLICITY",
+    "PHISHING_ATTEMPT",
+    "SPOOF_PROFILE",
+]
 DS_INFR_SUBTYPE = ["CVE", "DOMAIN_CERTIFICATE_ISSUE", "EXPOSED_PORT"]
 DS_PS_SUBTYPE = ["COMPANY_THREAT", "EMPLOYEE_THREAT", "PERSONAL_INFORMATION"]
 DS_SMC_SUBTYPE = ["CORPORATE_INFORMATION", "PERSONAL_INFORMATION", "TECHNICAL_INFORMATION"]
 
 # Exception message handling constants
 ERROR_CODE_MESSAGE = "Error code unavailable"
-ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 PARSE_ERROR_MESSAGE = "Unable to parse the error message. Please check the asset configuration and|or action parameters"
 
 # Integer validation constants

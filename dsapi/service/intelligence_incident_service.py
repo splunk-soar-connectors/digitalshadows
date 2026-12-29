@@ -74,7 +74,11 @@ class IntelligenceIncidentService(DSFindService):
         if view is None:
             view = IntelligenceIncidentService.intelligence_incident_ioc_view()
 
-        return self._read_all_pages("/api/intel-incidents/" + str(intel_incident_id) + "/iocs", view, IntelligenceIncidentIoc)
+        return self._read_all_pages(
+            "/api/intel-incidents/" + str(intel_incident_id) + "/iocs",
+            view,
+            IntelligenceIncidentIoc,
+        )
 
     @staticmethod
     @DSBaseService.paginated()
@@ -111,18 +115,29 @@ class IntelligenceIncidentService(DSFindService):
                 "offset": "0",
                 "size": page_size,
             },
-            "sort": {"direction": "ASCENDING" if reverse else "DESCENDING", "property": sort_property},
+            "sort": {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": sort_property,
+            },
         }
 
     @staticmethod
     @DSBaseService.paginated()
     @DSBaseService.sorted("value")
-    def intelligence_incident_ioc_view(types=None, value=None, reverse=False, page_size=500, sort_property="value"):
+    def intelligence_incident_ioc_view(
+        types=None, value=None, reverse=False, page_size=500, sort_property="value"
+    ):
         return {
-            "filter": {"types": [] if types is None else types, "value": "" if value is None else value},
+            "filter": {
+                "types": [] if types is None else types,
+                "value": "" if value is None else value,
+            },
             "pagination": {
                 "offset": "0",
                 "size": page_size,
             },
-            "sort": {"direction": "ASCENDING" if reverse else "DESCENDING", "property": sort_property},
+            "sort": {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": sort_property,
+            },
         }

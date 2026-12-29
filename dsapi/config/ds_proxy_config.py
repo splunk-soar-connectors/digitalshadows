@@ -24,7 +24,15 @@ class DSProxyConfig:
         SOCKS4 = "SOCKS4"
         SOCKS5 = "SOCKS5"
 
-    def __init__(self, proxy_type, proxy_host, proxy_port, proxy_reverse_dns=True, proxy_user=None, proxy_pass=None):
+    def __init__(
+        self,
+        proxy_type,
+        proxy_host,
+        proxy_port,
+        proxy_reverse_dns=True,
+        proxy_user=None,
+        proxy_pass=None,
+    ):
         """
         :type proxy_type: DSProxyConfig.Type
         :type proxy_host: str

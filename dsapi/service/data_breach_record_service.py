@@ -72,12 +72,21 @@ class DataBreachRecordService(DSBaseService):
         :param view: Breach record ID
         :return: Incident Reviews
         """
-        return self._request_post("/api/data-breach-record/" + str(breach_record_id) + "/reviews", body=post_view)
+        return self._request_post(
+            "/api/data-breach-record/" + str(breach_record_id) + "/reviews", body=post_view
+        )
 
     @staticmethod
     @DSBaseService.paginated(size=500)
     @DSBaseService.sorted("username")
-    def data_breach_records_view(published="ALL", distinction=None, username=None, password=None, domain_names=None, review_statuses=None):
+    def data_breach_records_view(
+        published="ALL",
+        distinction=None,
+        username=None,
+        password=None,
+        domain_names=None,
+        review_statuses=None,
+    ):
         view = {
             "filter": {
                 "published": published,

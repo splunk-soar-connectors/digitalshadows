@@ -60,12 +60,18 @@ class DSBaseService(DSAbstractService):
         url = f"{self._url_base}{path}"
         headers = self._headers() if headers is None else headers
         headers["Accept"] = "*/*"
-        response, content = super()._request(url, method=method, body=str(body).replace("'", '"'), headers=headers)
+        response, content = super()._request(
+            url, method=method, body=str(body).replace("'", '"'), headers=headers
+        )
         if 200 <= int(response["status"]) <= 299:
             return json.loads(content)
         else:
             body = json.loads(content)
-            raise RuntimeError("{} responded with status code {}. {}.".format(url, response["status"], body["message"]))
+            raise RuntimeError(
+                "{} responded with status code {}. {}.".format(
+                    url, response["status"], body["message"]
+                )
+            )
 
     def _request_post(self, path, method="POST", body=None, headers=None):
         """
@@ -80,7 +86,9 @@ class DSBaseService(DSAbstractService):
         url = f"{self._url_base}{path}"
         headers = self._headers() if headers is None else headers
 
-        response, content = super()._request(url, method=method, body=str(body).replace("'", '"'), headers=headers)
+        response, content = super()._request(
+            url, method=method, body=str(body).replace("'", '"'), headers=headers
+        )
 
         if int(response["status"]) in (200, 204):
             if content != "":
@@ -112,7 +120,9 @@ class DSBaseService(DSAbstractService):
 
         scrolling = True
         while scrolling:
-            response, content = super()._request(url, method, body=str(paginated_view).replace("'", '"'), headers=headers)
+            response, content = super()._request(
+                url, method, body=str(paginated_view).replace("'", '"'), headers=headers
+            )
 
             if int(response["status"]) == 200:
                 data = json.loads(content)
@@ -160,7 +170,12 @@ class DSBaseService(DSAbstractService):
         def sorted_decorator(view_function):
             @wraps(view_function)
             def view_wrapper(*args, **kwargs):
-                sort = {"sort": {"property": sort_property, "direction": "ASCENDING" if reverse else "DESCENDING"}}
+                sort = {
+                    "sort": {
+                        "property": sort_property,
+                        "direction": "ASCENDING" if reverse else "DESCENDING",
+                    }
+                }
                 view = view_function(*args, **kwargs)
                 sort.update(view)
                 return sort

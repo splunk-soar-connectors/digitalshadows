@@ -19,7 +19,12 @@
 import phantom.app as phantom
 from phantom.action_result import ActionResult
 
-from digital_shadows_consts import DS_API_KEY_CFG, DS_API_SECRET_KEY_CFG, DS_LOOKUP_USERNAME_NOT_FOUND, DS_LOOKUP_USERNAME_SUCCESS
+from digital_shadows_consts import (
+    DS_API_KEY_CFG,
+    DS_API_SECRET_KEY_CFG,
+    DS_LOOKUP_USERNAME_NOT_FOUND,
+    DS_LOOKUP_USERNAME_SUCCESS,
+)
 from dsapi.service.data_breach_username_service import DataBreachUsernameService
 
 
@@ -90,5 +95,10 @@ class DSLookupUsernameConnector:
         :return: tuple
         """
         summary = {"username_queried": username_queried, "username_was_found": False}
-        data = {"username_retrieved": "", "username_was_found": False, "distinct_password_count": 0, "breach_count": 0}
+        data = {
+            "username_retrieved": "",
+            "username_was_found": False,
+            "distinct_password_count": 0,
+            "breach_count": 0,
+        }
         return summary, data

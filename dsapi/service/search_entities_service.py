@@ -86,20 +86,29 @@ class SearchEntitiesService(DSFindService):
                 "incidentSeverities": [] if incidentSeverities is None else incidentSeverities,
                 "webPageNetworks": [] if webPageNetworks is None else webPageNetworks,
                 "forumPostNetworks": [] if forumPostNetworks is None else forumPostNetworks,
-                "marketplaceListingNetworks": [] if marketplaceListingNetworks is None else marketplaceListingNetworks,
+                "marketplaceListingNetworks": []
+                if marketplaceListingNetworks is None
+                else marketplaceListingNetworks,
                 "marketplaces": [] if marketplaces is None else marketplaces,
                 "chatProtocols": [] if chatProtocols is None else chatProtocols,
                 "chatServers": [] if chatServers is None else chatServers,
                 "chatChannels": [] if chatChannels is None else chatChannels,
                 "threatLevelTypes": [] if threatLevelTypes is None else threatLevelTypes,
-                "webPageSiteCategories": [] if webPageSiteCategories is None else webPageSiteCategories,
-                "forumPostSiteCategories": [] if forumPostSiteCategories is None else forumPostSiteCategories,
+                "webPageSiteCategories": []
+                if webPageSiteCategories is None
+                else webPageSiteCategories,
+                "forumPostSiteCategories": []
+                if forumPostSiteCategories is None
+                else forumPostSiteCategories,
                 "blogNames": [] if blogNames is None else blogNames,
             },
             "pagination": {
                 "offset": "0",
                 "size": page_size,
             },
-            "sort": {"direction": "ASCENDING" if reverse else "DESCENDING", "property": sort_property},
+            "sort": {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": sort_property,
+            },
             "query": query_string,
         }

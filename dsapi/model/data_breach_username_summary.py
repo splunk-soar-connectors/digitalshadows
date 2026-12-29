@@ -48,4 +48,9 @@ class DataBreachUsernameSummary(DSModel):
     @classmethod
     def from_json(cls, json):
         cast = DSModel.cast
-        return cls(json.get("username"), cast(json.get("distinctPasswordCount"), int), cast(json.get("breachCount"), int), json)
+        return cls(
+            json.get("username"),
+            cast(json.get("distinctPasswordCount"), int),
+            cast(json.get("breachCount"), int),
+            json,
+        )

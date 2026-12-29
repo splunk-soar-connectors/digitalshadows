@@ -87,6 +87,9 @@ class InfrastructureSSLService(DSFindService):
             view["filter"]["domain"] = domain
 
         if reverse is not None:
-            view["sort"] = {"direction": "ASCENDING" if reverse else "DESCENDING", "property": "published"}
+            view["sort"] = {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": "published",
+            }
 
         return view

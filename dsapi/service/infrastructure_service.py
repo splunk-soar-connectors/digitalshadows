@@ -55,7 +55,13 @@ class InfrastructureService(DSFindService):
     @DSBaseService.paginated(size=500)
     @DSBaseService.sorted("published")
     def infrastructure_view(
-        detectedopen="ALL", domainname=None, detectedclosed=False, markedclosed=False, severities=None, alerted=False, reverse=None
+        detectedopen="ALL",
+        domainname=None,
+        detectedclosed=False,
+        markedclosed=False,
+        severities=None,
+        alerted=False,
+        reverse=None,
     ):
         view = {
             "filter": {
@@ -70,6 +76,9 @@ class InfrastructureService(DSFindService):
             view["filter"]["domainName"] = domainname
 
         if reverse is not None:
-            view["sort"] = {"direction": "ASCENDING" if reverse else "DESCENDING", "property": "published"}
+            view["sort"] = {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": "published",
+            }
 
         return view

@@ -54,7 +54,9 @@ class DataBreachUsernameService(DSFindService):
     @staticmethod
     @DSBaseService.sorted("username")
     @DSBaseService.paginated(offset=0, size=500)
-    def data_breach_username_view(published="ALL", domain_names=None, username="*", review_statues=None):
+    def data_breach_username_view(
+        published="ALL", domain_names=None, username="*", review_statues=None
+    ):
         return {
             "filter": {
                 "published": published,

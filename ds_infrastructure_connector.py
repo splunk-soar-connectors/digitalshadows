@@ -31,7 +31,9 @@ from digital_shadows_consts import (
 )
 from dsapi.service.infrastructure_service import InfrastructureService
 from dsapi.service.infrastructure_ssl_service import InfrastructureSSLService
-from dsapi.service.infrastructure_vulnerabilities_service import InfrastructureVulnerabilitiesService
+from dsapi.service.infrastructure_vulnerabilities_service import (
+    InfrastructureVulnerabilitiesService,
+)
 
 
 class DSInfrastructureConnector:
@@ -87,13 +89,20 @@ class DSInfrastructureConnector:
         action_result = ActionResult(dict(param))
         self._connector.add_action_result(action_result)
 
-        infrastructure_ssl_service = InfrastructureSSLService(self._ds_api_key, self._ds_api_secret_key)
+        infrastructure_ssl_service = InfrastructureSSLService(
+            self._ds_api_key, self._ds_api_secret_key
+        )
         infrastructure_ssl_view = InfrastructureSSLService.infrastructure_ssl_view()
-        infrastructure_ssl_pages = infrastructure_ssl_service.find_all_pages(view=infrastructure_ssl_view)
+        infrastructure_ssl_pages = infrastructure_ssl_service.find_all_pages(
+            view=infrastructure_ssl_view
+        )
 
         infrastructure_ssl_total = len(infrastructure_ssl_pages)
         if infrastructure_ssl_total > 0:
-            summary = {"infrastructure_ssl_count": infrastructure_ssl_total, "infrastructure_ssl_found": True}
+            summary = {
+                "infrastructure_ssl_count": infrastructure_ssl_total,
+                "infrastructure_ssl_found": True,
+            }
             action_result.update_summary(summary)
 
             for infrastructure_ssl_page in infrastructure_ssl_pages:
@@ -106,7 +115,9 @@ class DSInfrastructureConnector:
                         "transport": infrastructure_ssl.payload["transport"],
                         "discovered": infrastructure_ssl.payload["discovered"],
                         "grade": infrastructure_ssl.payload["grade"],
-                        "certificateCommonName": infrastructure_ssl.payload["certificateCommonName"],
+                        "certificateCommonName": infrastructure_ssl.payload[
+                            "certificateCommonName"
+                        ],
                         "expires": infrastructure_ssl.payload["expires"],
                         "incident": {
                             "id": infrastructure_ssl.payload["incident"]["id"],
@@ -129,9 +140,17 @@ class DSInfrastructureConnector:
         action_result = ActionResult(dict(param))
         self._connector.add_action_result(action_result)
 
-        infrastructure_vulnerabilities_service = InfrastructureVulnerabilitiesService(self._ds_api_key, self._ds_api_secret_key)
-        infrastructure_vulnerabilities_view = InfrastructureVulnerabilitiesService.infrastructure_vulnerabilities_view()
-        infrastructure_vulnerabilities_pages = infrastructure_vulnerabilities_service.find_all_pages(view=infrastructure_vulnerabilities_view)
+        infrastructure_vulnerabilities_service = InfrastructureVulnerabilitiesService(
+            self._ds_api_key, self._ds_api_secret_key
+        )
+        infrastructure_vulnerabilities_view = (
+            InfrastructureVulnerabilitiesService.infrastructure_vulnerabilities_view()
+        )
+        infrastructure_vulnerabilities_pages = (
+            infrastructure_vulnerabilities_service.find_all_pages(
+                view=infrastructure_vulnerabilities_view
+            )
+        )
 
         infrastructure_vulnerabilities_total = len(infrastructure_vulnerabilities_pages)
         if infrastructure_vulnerabilities_total > 0:
@@ -145,26 +164,45 @@ class DSInfrastructureConnector:
                 for infrastructure_vulnerabilities in infrastructure_vulnerabilities_page:
                     data = {
                         "id": infrastructure_vulnerabilities.id,
-                        "reverseDomainName": infrastructure_vulnerabilities.payload["reverseDomainName"],
+                        "reverseDomainName": infrastructure_vulnerabilities.payload[
+                            "reverseDomainName"
+                        ],
                         "ipAddress": infrastructure_vulnerabilities.payload["ipAddress"],
                         "cveId": infrastructure_vulnerabilities.payload["cveId"],
                         "discovered": infrastructure_vulnerabilities.payload["discovered"],
-                        "determinedResolved": infrastructure_vulnerabilities.payload["determinedResolved"],
+                        "determinedResolved": infrastructure_vulnerabilities.payload[
+                            "determinedResolved"
+                        ],
                         "incident": {
                             "id": infrastructure_vulnerabilities.payload["incident"]["id"],
                             "scope": infrastructure_vulnerabilities.payload["incident"]["scope"],
                             "type": infrastructure_vulnerabilities.payload["incident"]["type"],
-                            "subType": infrastructure_vulnerabilities.payload["incident"]["subType"],
-                            "severity": infrastructure_vulnerabilities.payload["incident"]["severity"],
+                            "subType": infrastructure_vulnerabilities.payload["incident"][
+                                "subType"
+                            ],
+                            "severity": infrastructure_vulnerabilities.payload["incident"][
+                                "severity"
+                            ],
                             "title": infrastructure_vulnerabilities.payload["incident"]["title"],
-                            "published": infrastructure_vulnerabilities.payload["incident"]["published"],
-                            "closedSource": infrastructure_vulnerabilities.payload["incident"]["closedSource"],
+                            "published": infrastructure_vulnerabilities.payload["incident"][
+                                "published"
+                            ],
+                            "closedSource": infrastructure_vulnerabilities.payload["incident"][
+                                "closedSource"
+                            ],
                         },
                     }
                     action_result.add_data(data)
-            action_result.set_status(phantom.APP_SUCCESS, DS_GET_INFRASTRUCTURE_VULNERABILITIES_SUCCESS)
+            action_result.set_status(
+                phantom.APP_SUCCESS, DS_GET_INFRASTRUCTURE_VULNERABILITIES_SUCCESS
+            )
         else:
-            summary = {"infrastructure_vulnerabilities_count": 0, "infrastructure_vulnerabilities_found": False}
+            summary = {
+                "infrastructure_vulnerabilities_count": 0,
+                "infrastructure_vulnerabilities_found": False,
+            }
             action_result.update_summary(summary)
-            action_result.set_status(phantom.APP_SUCCESS, DS_GET_INFRASTRUCTURE_VULNERABILITIES_NOT_FOUND)
+            action_result.set_status(
+                phantom.APP_SUCCESS, DS_GET_INFRASTRUCTURE_VULNERABILITIES_NOT_FOUND
+            )
         return action_result.get_status()

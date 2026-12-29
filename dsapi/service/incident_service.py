@@ -129,6 +129,9 @@ class IncidentService(DSFindService):
                 "offset": "0",
                 "size": page_size,
             },
-            "sort": {"direction": "ASCENDING" if reverse else "DESCENDING", "property": sort_property},
+            "sort": {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": sort_property,
+            },
             "subscribed": "false" if client_incidents_only else "true",
         }

@@ -43,7 +43,14 @@ class DSSearchEntitiesConnector:
         self._connector.save_progress("process started...!!! ")
 
         # type = param.get('types').split(',')
-        type = ["CLIENT_INCIDENT", "DATA_BREACH", "AGGREGATE_DATA_BREACH", "INTELLIGENCE", "TECHNICAL_SOURCE", "WEB_SOURCE"]
+        type = [
+            "CLIENT_INCIDENT",
+            "DATA_BREACH",
+            "AGGREGATE_DATA_BREACH",
+            "INTELLIGENCE",
+            "TECHNICAL_SOURCE",
+            "WEB_SOURCE",
+        ]
         date_range = param.get("date_range")
         query = param.get("query")
         """
@@ -70,13 +77,19 @@ class DSSearchEntitiesConnector:
             search_service = SearchEntitiesService(self._ds_api_key, self._ds_api_secret_key)
         except Exception as e:
             error_message = self._handle_exception_object.get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"{SERVICE_ERROR_MESSAGE} {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{SERVICE_ERROR_MESSAGE} {error_message}"
+            )
 
         try:
-            search_view = search_service.search_entity_view(dateRange=date_range, query_string=query, types=type)
+            search_view = search_service.search_entity_view(
+                dateRange=date_range, query_string=query, types=type
+            )
         except Exception as e:
             error_message = self._handle_exception_object.get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error Connecting to server. {error_message}"
+            )
         """
         search_view = search_service.search_entity_view(
             types=type, dateRange=date_range, incidentTypes=incident_types, incidentSubtypes=incident_subtypes,
@@ -94,11 +107,15 @@ class DSSearchEntitiesConnector:
             # self._connector.save_progress("entity: " + str(search_entity_pages))
             entity_total = len(search_entity_pages)
         except StopIteration:
-            error_message = "No Search Entity objects retrieved from the Digital Shadows API in page groups"
+            error_message = (
+                "No Search Entity objects retrieved from the Digital Shadows API in page groups"
+            )
             return action_result.set_status(phantom.APP_ERROR, f"Error Details: {error_message}")
         except Exception as e:
             error_message = self._handle_exception_object.get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error Connecting to server. {error_message}"
+            )
         if entity_total > 0:
             summary = {"entity_count": entity_total, "entity_found": True}
             action_result.update_summary(summary)

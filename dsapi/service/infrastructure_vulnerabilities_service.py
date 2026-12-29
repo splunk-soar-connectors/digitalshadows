@@ -82,6 +82,9 @@ class InfrastructureVulnerabilitiesService(DSFindService):
             view["filter"]["domainName"] = domain
 
         if reverse is not None:
-            view["sort"] = {"direction": "ASCENDING" if reverse else "DESCENDING", "property": "published"}
+            view["sort"] = {
+                "direction": "ASCENDING" if reverse else "DESCENDING",
+                "property": "published",
+            }
 
         return view
