@@ -1,7 +1,7 @@
 # Digital Shadows
 
 Publisher: Digital Shadows Ltd. <br>
-Connector Version: 2.2.4 <br>
+Connector Version: 2.2.5 <br>
 Product Vendor: Digital Shadows <br>
 Product Name: Digital Shadows SearchLight <br>
 Minimum Product Version: 7.0.0
