@@ -4,7 +4,7 @@ Publisher: Digital Shadows Ltd. <br>
 Connector Version: 2.2.4 <br>
 Product Vendor: Digital Shadows <br>
 Product Name: Digital Shadows SearchLight <br>
-Minimum Product Version: 6.3.0
+Minimum Product Version: 7.0.0
 
 The Digital Shadows SearchLight App allows users to create flexible and dynamic playbooks that fully harness the capabilities provided by the Digital Shadows SearchLight API
 

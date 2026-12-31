@@ -5,8 +5,8 @@
     "type": "information",
     "main_module": "digital_shadows_connector.py",
     "app_version": "2.2.4",
-    "min_phantom_version": "6.3.0",
-    "python_version": "3.9, 3.13",
+    "min_phantom_version": "7.0.0",
+    "python_version": "3.13",
     "utctime_updated": "2026-07-20T18:13:59.909045Z",
     "product_vendor": "Digital Shadows",
     "product_name": "Digital Shadows SearchLight",
@@ -1643,22 +1643,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "anyascii",
-                "input_file": "wheels/py3/anyascii-0.3.0-py3-none-any.whl"
-            },
-            {
-                "module": "httplib2",
-                "input_file": "wheels/py3/httplib2-0.20.4-py3-none-any.whl"
-            },
-            {
-                "module": "pyparsing",
-                "input_file": "wheels/py3/pyparsing-3.3.2-py3-none-any.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {
