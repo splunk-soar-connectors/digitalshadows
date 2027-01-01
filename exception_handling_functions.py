@@ -51,7 +51,7 @@ class ExceptionHandling:
             else:
                 error_code = ERROR_CODE_MESSAGE
                 error_message = ERROR_MESSAGE_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = ERROR_CODE_MESSAGE
             error_message = ERROR_MESSAGE_UNAVAILABLE
         try:
@@ -59,7 +59,7 @@ class ExceptionHandling:
                 error_text = f"Error Message: {error_message}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_message}"
-        except:
+        except BaseException:
             error_text = PARSE_ERROR_MESSAGE
         return error_text
 
@@ -71,7 +71,7 @@ class ExceptionHandling:
                         phantom.APP_ERROR, VALID_INTEGER_MESSAGE.format(key=key)
                     ), None
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, VALID_INTEGER_MESSAGE.format(key=key)
                 ), None
