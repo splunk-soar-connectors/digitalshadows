@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# File: ds_on_poll_connector.py
+# This source file is ds_on_poll_connector.py.
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 #
@@ -326,16 +326,13 @@ class DSOnPollConnector:
         """
         Create a container from Digital Shadows incident.
         """
-        # now = datetime.now()
         container = dict()
-        # self._connector.save_progress(" print container: " + str(container))
         container["label"] = self._container_label
         container["name"] = "{} - {}".format(
             intelligence_incident.payload["type"].title().replace("_", " "),
             anyascii(intelligence_incident.payload["title"]),
         )
         intel_incident_desc = anyascii(intelligence_incident.payload["title"])
-        # intel_incident_desc = intel_incident_desc.replace( u'\u201c', u'"').replace( u'\u201d', u'"')
         container["description"] = f"{intel_incident_desc}"
         container["custom_fields"] = dict()
         container["custom_fields"]["IncidentType"] = str(intelligence_incident.payload["type"])
@@ -383,14 +380,10 @@ class DSOnPollConnector:
             f"https://portal-digitalshadows.com/client/intelligence/incident/{intelligence_incident.id}"
         )
         artifact["cef"]["   Title"] = intelligence_incident.payload["title"]
-        # artifact['cef']['   Type'] = intelligence_incident.payload['type'].title().replace('_', ' ')
         artifact["cef"]["deviceEventCategory"] = intelligence_incident.payload["type"]
         if "subType" in intelligence_incident.payload:
-            # artifact['cef']['   SubType'] = intelligence_incident.payload['subType'].title().replace('_', ' ')
             artifact["cef"]["deviceFacility"] = intelligence_incident.payload["subType"]
         artifact["cef"]["  Description"] = intelligence_incident.payload["description"]
-        # artifact['cef']['  Impact'] = intelligence_incident.payload['impactDescription']
-        # artifact['cef']['  Mitigation'] = intelligence_incident.payload['mitigation']
         artifact["cef"]["  Summary"] = dict()
 
         # FIX: Handle missing entitySummary gracefully (GPB-645108)
@@ -398,7 +391,6 @@ class DSOnPollConnector:
         entity_summary = intelligence_incident.payload.get("entitySummary")
         if entity_summary:
             if "domain" in entity_summary:
-                # artifact['cef']['  Summary']['domain'] = entity_summary['domain']
                 artifact["cef"]["deviceDnsDomain"] = entity_summary["domain"]
             if "contentRemoved" in entity_summary:
                 artifact["cef"]["  Summary"]["contentRemoved"] = entity_summary["contentRemoved"]
@@ -409,10 +401,8 @@ class DSOnPollConnector:
             if "summaryText" in entity_summary:
                 artifact["cef"]["  Summary"]["summaryText"] = entity_summary["summaryText"]
             if "type" in entity_summary:
-                # artifact['cef']['  Summary']['type'] = entity_summary['type']
                 artifact["cef"]["fileType"] = entity_summary["type"]
             if "dataBreach" in entity_summary:
-                # artifact['cef']['  Summary']['DataBreach ID'] = entity_summary['dataBreach']['id']
                 artifact["cef"]["deviceExternalId"] = entity_summary["dataBreach"]["id"]
 
         artifact["cef"][" Internal"] = intelligence_incident.payload["internal"]
@@ -423,7 +413,6 @@ class DSOnPollConnector:
         artifact["cef"]["Dates"]["verified"] = intelligence_incident.payload["verified"]
         artifact["cef"]["Dates"]["occurred"] = intelligence_incident.payload["occurred"]
         artifact["cef"]["Dates"]["modified"] = intelligence_incident.payload["modified"]
-        # artifact['cef']['Dates']['published'] = intelligence_incident.payload['published']
         artifact["cef"]["deviceCustomeDate1"] = intelligence_incident.payload["published"]
 
         artifact["cef_types"] = dict()
@@ -449,7 +438,6 @@ class DSOnPollConnector:
         """
         Create a container from Digital Shadows incident.
         """
-        # now = datetime.now()
         container = dict()
         container["label"] = self._container_label
         container["name"] = "{} - {}".format(
@@ -499,10 +487,8 @@ class DSOnPollConnector:
             )
         )
         artifact["cef"]["   Title"] = incident.payload["title"]
-        # artifact['cef']['   Type'] = incident.payload['type'].title().replace('_', ' ')
         artifact["cef"]["deviceEventCategory"] = incident.payload["type"]
         if "subType" in incident.payload:
-            # artifact['cef']['  Sub Type'] = incident.payload['subType'].title().replace('_', ' ')
             artifact["cef"]["deviceFacility"] = incident.payload["subType"]
         artifact["cef"]["  Description"] = incident.payload["description"]
 
@@ -546,7 +532,6 @@ class DSOnPollConnector:
             artifact["cef"]["Dates"]["occurred"] = incident.payload["occurred"]
         if "modified" in incident.payload:
             artifact["cef"]["Dates"]["modified"] = incident.payload["modified"]
-        # artifact['cef']['Dates']['published'] = incident.payload['published']
         artifact["cef"]["deviceCustomeDate1"] = incident.payload["published"]
 
         artifact["cef_types"] = dict()

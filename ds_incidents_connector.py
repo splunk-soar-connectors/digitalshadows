@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# File: ds_incidents_connector.py
+# This source file is ds_incidents_connector.py.
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 #
@@ -126,7 +126,6 @@ class DSIncidentsConnector:
         action_result = ActionResult(dict(param))
         self._connector.add_action_result(action_result)
 
-        # interval_startdate = date.today() - timedelta(int(param['date_range']))
         incident_types = []
         if param.get("incident_types") is not None:
             param_incident_types = str(param["incident_types"]).split(",")

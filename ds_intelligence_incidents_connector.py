@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# File: ds_intelligence_incidents_connector.py
+# This source file is ds_intelligence_incidents_connector.py.
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 #
@@ -75,8 +75,6 @@ class DSIntelligenceIncidentsConnector:
             return action_result.set_status(
                 phantom.APP_ERROR, f"Error Connecting to server. {error_message}"
             )
-        # intelligence_incident_total = len(intelligence_incident_pages)
-        # if intelligence_incident_total > 0:
         if "id" in intelligence_incident:
             summary = {"intelligence_incident_count": 1, "intelligence_incident_found": True}
             action_result.update_summary(summary)
@@ -177,7 +175,6 @@ class DSIntelligenceIncidentsConnector:
         action_result = ActionResult(dict(param))
         self._connector.add_action_result(action_result)
 
-        # interval_startdate = date.today() - timedelta(int(param['date_range']))
         date_ranges = param.get("date_range")
         incident_types = []
         if param.get("incident_types") is not None:

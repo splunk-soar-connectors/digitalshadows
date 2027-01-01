@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# File: ds_search_entities_connector.py
+# This source file is ds_search_entities_connector.py.
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 #
@@ -42,7 +42,6 @@ class DSSearchEntitiesConnector:
 
         self._connector.save_progress("process started...!!! ")
 
-        # type = param.get('types').split(',')
         type = [
             "CLIENT_INCIDENT",
             "DATA_BREACH",
@@ -104,7 +103,6 @@ class DSSearchEntitiesConnector:
         self._connector.save_progress(f"View: {search_view}")
         try:
             search_entity_pages = search_service.find_all_pages(view=search_view)
-            # self._connector.save_progress("entity: " + str(search_entity_pages))
             entity_total = len(search_entity_pages)
         except StopIteration:
             error_message = (
@@ -121,7 +119,6 @@ class DSSearchEntitiesConnector:
             action_result.update_summary(summary)
             for entity_page in search_entity_pages:
                 for entity in entity_page:
-                    # self._connector.save_progress("entity payload: " + str(entity.payload))
                     action_result.add_data(entity.payload)
             action_result.set_status(phantom.APP_SUCCESS, "String search entities are fetched")
         else:
